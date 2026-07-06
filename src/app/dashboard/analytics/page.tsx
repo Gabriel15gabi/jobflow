@@ -31,27 +31,33 @@ export default async function AnalyticsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-bold">Analíticas</h1>
-        <p className="text-sm text-muted">Cómo va tu búsqueda de empleo, de un vistazo.</p>
+        <h1 className="text-2xl font-bold tracking-tight">Analíticas</h1>
+        <p className="mt-1 text-sm text-muted">Cómo va tu búsqueda de empleo, de un vistazo.</p>
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <Card>
           <CardContent>
-            <p className="text-sm text-muted">Total candidaturas</p>
-            <p className="text-3xl font-bold">{applications.length}</p>
+            <p className="text-xs font-medium uppercase tracking-widest text-muted">
+              Total candidaturas
+            </p>
+            <p className="mt-2 text-4xl font-bold tracking-tight">{applications.length}</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent>
-            <p className="text-sm text-muted">Tasa de respuesta</p>
-            <p className="text-3xl font-bold">{responseRate}%</p>
+            <p className="text-xs font-medium uppercase tracking-widest text-muted">
+              Tasa de respuesta
+            </p>
+            <p className="mt-2 text-4xl font-bold tracking-tight">{responseRate}%</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent>
-            <p className="text-sm text-muted">Match medio (IA)</p>
-            <p className="text-3xl font-bold">{averageScore}%</p>
+            <p className="text-xs font-medium uppercase tracking-widest text-muted">
+              Match medio (IA)
+            </p>
+            <p className="mt-2 text-4xl font-bold tracking-tight text-accent">{averageScore}%</p>
           </CardContent>
         </Card>
       </div>

@@ -72,7 +72,7 @@ export function NotificationBell() {
           <div className="flex items-center justify-between border-b border-border p-3">
             <span className="text-sm font-semibold">Notificaciones</span>
             {unreadCount > 0 && (
-              <button onClick={markAllRead} className="text-xs text-primary">
+              <button onClick={markAllRead} className="text-xs font-medium text-accent hover:underline">
                 Marcar todo leído
               </button>
             )}
@@ -91,7 +91,7 @@ export function NotificationBell() {
                 key={item._id}
                 className={cn(
                   "border-b border-border p-3 last:border-b-0",
-                  !item.read && "bg-primary/5"
+                  !item.read && "bg-accent-soft/60"
                 )}
               >
                 <p className="text-sm font-medium">{item.title}</p>

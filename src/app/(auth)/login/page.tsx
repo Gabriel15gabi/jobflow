@@ -12,7 +12,7 @@ export default function LoginPage() {
         <LoginForm />
         <p className="text-center text-sm text-muted">
           ¿No tienes cuenta?{" "}
-          <Link href="/register" className="text-primary font-medium">
+          <Link href="/register" className="font-medium text-accent hover:underline">
             Regístrate
           </Link>
         </p>

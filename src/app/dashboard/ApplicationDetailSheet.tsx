@@ -72,8 +72,8 @@ export function ApplicationDetailSheet({
   }
 
   return (
-    <div className="fixed inset-0 z-30 flex justify-end bg-black/40">
-      <div className="h-full w-full max-w-lg overflow-y-auto bg-white p-6 shadow-xl">
+    <div className="animate-fade-in fixed inset-0 z-50 flex justify-end bg-black/40 backdrop-blur-[2px]">
+      <div className="animate-slide-in-right h-full w-full max-w-lg overflow-y-auto bg-white p-6 pb-24 shadow-2xl sm:rounded-l-2xl sm:pb-6">
         <div className="mb-4 flex items-start justify-between">
           <div>
             <h2 className="text-lg font-semibold">{jobPosting.title}</h2>
@@ -92,7 +92,7 @@ export function ApplicationDetailSheet({
             href={jobPosting.url}
             target="_blank"
             rel="noreferrer"
-            className="mb-4 flex items-center gap-1 text-sm text-primary"
+            className="mb-4 inline-flex items-center gap-1 text-sm font-medium text-accent hover:underline"
           >
             Ver oferta original <ExternalLink size={14} />
           </a>
@@ -114,7 +114,7 @@ export function ApplicationDetailSheet({
           </div>
           {match ? (
             <>
-              <p className="text-2xl font-bold text-primary">{match.score}%</p>
+              <p className="text-3xl font-bold tracking-tight text-accent">{match.score}%</p>
               <p className="mt-1 text-sm text-muted">{match.summary}</p>
               {match.matchedSkills.length > 0 && (
                 <div className="mt-2 flex flex-wrap gap-1">

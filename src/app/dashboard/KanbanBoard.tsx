@@ -81,7 +81,7 @@ export function KanbanBoard({ initialApplications }: { initialApplications: Appl
       </div>
 
       <DndContext id="kanban-board" sensors={sensors} onDragStart={handleDragStart} onDragEnd={handleDragEnd}>
-        <div className="grid grid-cols-1 gap-4 overflow-x-auto sm:grid-cols-2 lg:grid-cols-5">
+        <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 lg:grid lg:grid-cols-5 lg:overflow-visible lg:pb-0">
           {COLUMNS.map((column) => (
             <KanbanColumn
               key={column.status}
