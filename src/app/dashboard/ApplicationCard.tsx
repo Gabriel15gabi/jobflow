@@ -46,7 +46,7 @@ export function ApplicationCard({
             <span>Match IA</span>
             <span className="text-foreground">{score}%</span>
           </div>
-          <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-zinc-100">
+          <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-soft">
             <div
               className={cn("h-full rounded-full transition-all", scoreColor(score))}
               style={{ width: `${score}%` }}

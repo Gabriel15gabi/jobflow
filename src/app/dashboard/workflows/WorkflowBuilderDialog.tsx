@@ -103,7 +103,7 @@ export function WorkflowBuilderDialog({
 
   return (
     <div className="animate-fade-in fixed inset-0 z-50 flex items-end justify-center bg-black/40 backdrop-blur-[2px] sm:items-center sm:p-4">
-      <div className="animate-slide-up w-full max-w-2xl rounded-t-3xl bg-white p-6 shadow-2xl sm:rounded-2xl">
+      <div className="animate-slide-up w-full max-w-2xl rounded-t-3xl bg-card p-6 shadow-2xl sm:rounded-2xl">
         <div className="mb-4 flex items-center justify-between">
           <h2 className="text-lg font-semibold">{existing ? "Editar workflow" : "Nuevo workflow"}</h2>
           <button onClick={onClose} className="text-muted hover:text-foreground">
@@ -135,7 +135,7 @@ export function WorkflowBuilderDialog({
           <div className="rounded-lg border border-border p-4">
             <Label>Disparador</Label>
             <select
-              className="w-full rounded-lg border border-border bg-white px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-border bg-card px-3 py-2 text-sm"
               value={triggerType}
               onChange={(event) => setTriggerType(event.target.value as TriggerType)}
             >
@@ -151,7 +151,7 @@ export function WorkflowBuilderDialog({
                 <Label htmlFor="to-status">Cuando el nuevo estado sea</Label>
                 <select
                   id="to-status"
-                  className="w-full rounded-lg border border-border bg-white px-3 py-2 text-sm"
+                  className="w-full rounded-lg border border-border bg-card px-3 py-2 text-sm"
                   value={toStatus}
                   onChange={(event) => setToStatus(event.target.value)}
                 >
@@ -178,10 +178,10 @@ export function WorkflowBuilderDialog({
               {steps.map((step, index) => (
                 <div key={index} className="rounded-lg border border-border p-3">
                   <div className="mb-2 flex items-center gap-2">
-                    <GripVertical size={14} className="text-slate-300" />
+                    <GripVertical size={14} className="text-muted/50" />
                     <span className="text-xs font-medium text-muted">Paso {index + 1}</span>
                     <select
-                      className="ml-auto flex-1 rounded-md border border-border bg-white px-2 py-1 text-sm"
+                      className="ml-auto flex-1 rounded-md border border-border bg-card px-2 py-1 text-sm"
                       value={step.type}
                       onChange={(event) => updateStepType(index, event.target.value as StepType)}
                     >
@@ -212,7 +212,7 @@ export function WorkflowBuilderDialog({
                     <div>
                       <Label className="text-xs">Nuevo estado</Label>
                       <select
-                        className="w-full rounded-lg border border-border bg-white px-3 py-2 text-sm"
+                        className="w-full rounded-lg border border-border bg-card px-3 py-2 text-sm"
                         value={(step.config.status as string) ?? "applied"}
                         onChange={(event) => updateStepConfig(index, "status", event.target.value)}
                       >
@@ -244,7 +244,7 @@ export function WorkflowBuilderDialog({
                       <div>
                         <Label className="text-xs">Canal</Label>
                         <select
-                          className="w-full rounded-lg border border-border bg-white px-3 py-2 text-sm"
+                          className="w-full rounded-lg border border-border bg-card px-3 py-2 text-sm"
                           value={(step.config.channel as string) ?? "in-app"}
                           onChange={(event) => updateStepConfig(index, "channel", event.target.value)}
                         >

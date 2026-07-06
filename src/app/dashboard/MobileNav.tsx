@@ -14,7 +14,7 @@ export function MobileNav() {
 
   return (
     <nav
-      className="fixed inset-x-4 z-40 flex items-center justify-around rounded-2xl border border-border bg-white/90 py-2 shadow-[0_8px_30px_rgb(0,0,0,0.12)] backdrop-blur-md sm:hidden"
+      className="fixed inset-x-4 z-40 flex items-center justify-around rounded-2xl border border-border bg-card/90 py-2 shadow-[0_8px_30px_rgb(0,0,0,0.12)] backdrop-blur-md sm:hidden"
       style={{ bottom: "max(1rem, env(safe-area-inset-bottom))" }}
     >
       {NAV_LINKS.map((link) => {

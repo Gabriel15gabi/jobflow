@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
+import { Logo } from "@/components/ui/Logo";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { demoLoginAction } from "@/lib/actions/auth";
 import {
   Workflow,
@@ -73,13 +75,12 @@ const steps = [
 
 export default function Home() {
   return (
-    <div className="flex-1 bg-white">
-      <header className="sticky top-0 z-30 border-b border-border bg-white/80 backdrop-blur-md">
+    <div className="flex-1 bg-card">
+      <header className="sticky top-0 z-30 border-b border-border bg-card/80 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-          <span className="text-[17px] font-bold tracking-tight">
-            JobFlow<span className="text-accent">AI</span>
-          </span>
-          <nav className="flex items-center gap-2 sm:gap-4">
+          <Logo />
+          <nav className="flex items-center gap-1 sm:gap-3">
+            <ThemeToggle />
             <Link
               href="/login"
               className="px-2 text-sm font-medium text-muted transition-colors hover:text-foreground"
@@ -96,15 +97,10 @@ export default function Home() {
       <section className="relative overflow-hidden">
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_45%_at_50%_0%,rgba(79,70,229,0.08),transparent)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_45%_at_50%_0%,rgba(13,148,136,0.08),transparent)]"
         />
         <div className="relative mx-auto max-w-6xl px-6 pb-20 pt-16 text-center sm:pb-28 sm:pt-24">
-          <span className="inline-flex items-center gap-2 rounded-full border border-border bg-white px-4 py-1.5 text-xs font-medium text-muted">
-            <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-            Next.js 16 · MongoDB · Motor de IA propio
-          </span>
-
-          <h1 className="mx-auto mt-8 max-w-3xl text-4xl font-bold tracking-tighter text-foreground sm:text-6xl">
+          <h1 className="mx-auto max-w-3xl text-4xl font-bold tracking-tighter text-foreground sm:text-6xl">
             Tu búsqueda de empleo,{" "}
             <span className="text-accent">en piloto automático</span>
           </h1>
@@ -153,7 +149,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="border-t border-border bg-white">
+      <section className="border-t border-border bg-card">
         <div className="mx-auto max-w-6xl px-6 py-16 sm:py-24">
           <div className="mx-auto mb-12 max-w-xl text-center">
             <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
@@ -169,7 +165,7 @@ export default function Home() {
             {features.map((feature) => (
               <div
                 key={feature.title}
-                className="group rounded-2xl border border-border bg-white p-6 transition-all hover:border-accent/40 hover:shadow-[0_8px_30px_rgb(0,0,0,0.04)]"
+                className="group rounded-2xl border border-border bg-card p-6 transition-all hover:border-accent/40 hover:shadow-[0_8px_30px_rgb(0,0,0,0.04)]"
               >
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-soft text-accent transition-transform group-hover:scale-110">
                   <feature.icon size={19} />
@@ -186,9 +182,7 @@ export default function Home() {
 
       <footer className="border-t border-border bg-background">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-6 py-8 text-center text-sm text-muted sm:flex-row sm:text-left">
-          <span className="font-semibold text-foreground">
-            JobFlow<span className="text-accent">AI</span>
-          </span>
+          <Logo size="sm" />
           <span>Next.js · MongoDB · Tailwind · Automatización de IA hecha a mano</span>
         </div>
       </footer>

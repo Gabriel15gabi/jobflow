@@ -41,10 +41,18 @@ export function AnalyticsCharts({
         <CardContent className="h-72">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={statusCounts}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-              <XAxis dataKey="status" tick={{ fontSize: 12 }} />
-              <YAxis allowDecimals={false} tick={{ fontSize: 12 }} />
-              <Tooltip />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
+              <XAxis dataKey="status" tick={{ fontSize: 12, fill: "var(--muted)" }} stroke="var(--border)" />
+              <YAxis allowDecimals={false} tick={{ fontSize: 12, fill: "var(--muted)" }} stroke="var(--border)" />
+              <Tooltip
+                cursor={{ fill: "var(--soft)" }}
+                contentStyle={{
+                  backgroundColor: "var(--card)",
+                  border: "1px solid var(--border)",
+                  borderRadius: 12,
+                  color: "var(--foreground)",
+                }}
+              />
               <Bar dataKey="count" radius={[6, 6, 0, 0]}>
                 {statusCounts.map((entry) => (
                   <Cell key={entry.status} fill={COLORS[entry.status]} />
@@ -62,11 +70,19 @@ export function AnalyticsCharts({
         <CardContent className="h-72">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={scoreBuckets}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-              <XAxis dataKey="bucket" tick={{ fontSize: 12 }} />
-              <YAxis allowDecimals={false} tick={{ fontSize: 12 }} />
-              <Tooltip />
-              <Bar dataKey="count" fill="#4f46e5" radius={[6, 6, 0, 0]} />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
+              <XAxis dataKey="bucket" tick={{ fontSize: 12, fill: "var(--muted)" }} stroke="var(--border)" />
+              <YAxis allowDecimals={false} tick={{ fontSize: 12, fill: "var(--muted)" }} stroke="var(--border)" />
+              <Tooltip
+                cursor={{ fill: "var(--soft)" }}
+                contentStyle={{
+                  backgroundColor: "var(--card)",
+                  border: "1px solid var(--border)",
+                  borderRadius: 12,
+                  color: "var(--foreground)",
+                }}
+              />
+              <Bar dataKey="count" fill="var(--accent)" radius={[6, 6, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </CardContent>
@@ -79,11 +95,19 @@ export function AnalyticsCharts({
         <CardContent className="h-72">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={weeklyCounts}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-              <XAxis dataKey="week" tick={{ fontSize: 12 }} />
-              <YAxis allowDecimals={false} tick={{ fontSize: 12 }} />
-              <Tooltip />
-              <Line type="monotone" dataKey="count" stroke="#4f46e5" strokeWidth={2} />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
+              <XAxis dataKey="week" tick={{ fontSize: 12, fill: "var(--muted)" }} stroke="var(--border)" />
+              <YAxis allowDecimals={false} tick={{ fontSize: 12, fill: "var(--muted)" }} stroke="var(--border)" />
+              <Tooltip
+                cursor={{ fill: "var(--soft)" }}
+                contentStyle={{
+                  backgroundColor: "var(--card)",
+                  border: "1px solid var(--border)",
+                  borderRadius: 12,
+                  color: "var(--foreground)",
+                }}
+              />
+              <Line type="monotone" dataKey="count" stroke="var(--accent)" strokeWidth={2} dot={{ fill: "var(--accent)", strokeWidth: 0 }} />
             </LineChart>
           </ResponsiveContainer>
         </CardContent>

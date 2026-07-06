@@ -52,7 +52,7 @@ export function NewApplicationDialog({
 
   return (
     <div className="animate-fade-in fixed inset-0 z-50 flex items-end justify-center bg-black/40 backdrop-blur-[2px] sm:items-center sm:p-4">
-      <div className="animate-slide-up w-full max-w-lg rounded-t-3xl bg-white p-6 shadow-2xl sm:rounded-2xl">
+      <div className="animate-slide-up w-full max-w-lg rounded-t-3xl bg-card p-6 shadow-2xl sm:rounded-2xl">
         <div className="mb-4 flex items-center justify-between">
           <h2 className="text-lg font-semibold">Nueva candidatura</h2>
           <button onClick={onClose} className="text-muted hover:text-foreground">

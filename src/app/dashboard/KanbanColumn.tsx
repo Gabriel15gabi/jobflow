@@ -30,7 +30,7 @@ export function KanbanColumn({
     <div
       ref={setNodeRef}
       className={cn(
-        "flex min-h-[320px] w-[76vw] min-w-[240px] max-w-[300px] shrink-0 snap-start flex-col gap-2.5 rounded-2xl border border-border bg-white p-3 transition-colors lg:w-auto lg:max-w-none",
+        "flex min-h-[320px] w-[76vw] min-w-[240px] max-w-[300px] shrink-0 snap-start flex-col gap-2.5 rounded-2xl border border-border bg-card p-3 transition-colors lg:w-auto lg:max-w-none",
         isOver && "border-accent bg-accent-soft/40"
       )}
     >

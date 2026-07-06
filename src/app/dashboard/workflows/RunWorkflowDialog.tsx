@@ -44,7 +44,7 @@ export function RunWorkflowDialog({
 
   return (
     <div className="animate-fade-in fixed inset-0 z-50 flex items-end justify-center bg-black/40 backdrop-blur-[2px] sm:items-center sm:p-4">
-      <div className="animate-slide-up w-full max-w-md rounded-t-3xl bg-white p-6 shadow-2xl sm:rounded-2xl">
+      <div className="animate-slide-up w-full max-w-md rounded-t-3xl bg-card p-6 shadow-2xl sm:rounded-2xl">
         <div className="mb-4 flex items-center justify-between">
           <h2 className="text-lg font-semibold">Ejecutar &quot;{workflow.name}&quot;</h2>
           <button onClick={onClose} className="text-muted hover:text-foreground">
@@ -55,7 +55,7 @@ export function RunWorkflowDialog({
         <Label htmlFor="application-picker">Contra qué candidatura</Label>
         <select
           id="application-picker"
-          className="w-full rounded-lg border border-border bg-white px-3 py-2 text-sm"
+          className="w-full rounded-lg border border-border bg-card px-3 py-2 text-sm"
           value={applicationId}
           onChange={(event) => setApplicationId(event.target.value)}
         >

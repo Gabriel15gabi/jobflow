@@ -2,6 +2,8 @@ import Link from "next/link";
 import { auth } from "@/auth";
 import { logoutAction } from "@/lib/actions/auth";
 import { Button } from "@/components/ui/Button";
+import { Logo } from "@/components/ui/Logo";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { NavLinks } from "./NavLinks";
 import { MobileNav } from "./MobileNav";
 import { NotificationBell } from "@/components/notifications/NotificationBell";
@@ -12,26 +14,27 @@ export default async function DashboardLayout({ children }: { children: React.Re
 
   return (
     <div className="flex min-h-screen bg-background">
-      <aside className="sticky top-0 hidden h-screen w-60 flex-col border-r border-border bg-white px-4 py-6 sm:flex">
-        <Link href="/" className="mb-8 px-3 text-[17px] font-bold tracking-tight">
-          JobFlow<span className="text-accent">AI</span>
+      <aside className="sticky top-0 hidden h-screen w-60 flex-col border-r border-border bg-card px-4 py-6 sm:flex">
+        <Link href="/" className="mb-8 px-3">
+          <Logo />
         </Link>
         <NavLinks />
-        <div className="mt-auto rounded-xl bg-background p-3 text-xs text-muted">
+        <div className="mt-auto rounded-xl bg-soft p-3 text-xs text-muted">
           <p className="font-medium text-foreground">{session?.user?.name}</p>
           <p className="mt-0.5 capitalize">{session?.user?.role}</p>
         </div>
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex items-center justify-between border-b border-border bg-white/80 px-4 py-3 backdrop-blur-md sm:px-6">
-          <Link href="/" className="text-[15px] font-bold tracking-tight sm:hidden">
-            JobFlow<span className="text-accent">AI</span>
+        <header className="sticky top-0 z-30 flex items-center justify-between border-b border-border bg-card/80 px-4 py-3 backdrop-blur-md sm:px-6">
+          <Link href="/" className="sm:hidden">
+            <Logo size="sm" />
           </Link>
           <div className="hidden text-sm text-muted sm:block">
             Hola, <span className="font-medium text-foreground">{session?.user?.name}</span>
           </div>
           <div className="flex items-center gap-1.5">
+            <ThemeToggle />
             <NotificationBell />
             <form action={logoutAction}>
               <Button type="submit" variant="ghost" size="sm" aria-label="Cerrar sesión">

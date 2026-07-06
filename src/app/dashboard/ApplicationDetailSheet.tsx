@@ -73,7 +73,7 @@ export function ApplicationDetailSheet({
 
   return (
     <div className="animate-fade-in fixed inset-0 z-50 flex justify-end bg-black/40 backdrop-blur-[2px]">
-      <div className="animate-slide-in-right h-full w-full max-w-lg overflow-y-auto bg-white p-6 pb-24 shadow-2xl sm:rounded-l-2xl sm:pb-6">
+      <div className="animate-slide-in-right h-full w-full max-w-lg overflow-y-auto bg-card p-6 pb-24 shadow-2xl sm:rounded-l-2xl sm:pb-6">
         <div className="mb-4 flex items-start justify-between">
           <div>
             <h2 className="text-lg font-semibold">{jobPosting.title}</h2>

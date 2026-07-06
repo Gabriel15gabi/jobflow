@@ -27,7 +27,7 @@ export function NavLinks() {
               "flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium transition-colors",
               active
                 ? "bg-accent-soft text-accent"
-                : "text-muted hover:bg-zinc-100 hover:text-foreground"
+                : "text-muted hover:bg-soft hover:text-foreground"
             )}
           >
             <link.icon size={18} strokeWidth={active ? 2.4 : 2} />

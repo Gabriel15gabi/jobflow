@@ -58,7 +58,7 @@ export function NotificationBell() {
     <div className="relative" ref={containerRef}>
       <button
         onClick={() => setOpen((prev) => !prev)}
-        className="relative flex h-9 w-9 items-center justify-center rounded-full text-muted hover:bg-slate-100"
+        className="relative flex h-9 w-9 items-center justify-center rounded-full text-muted transition-colors hover:bg-soft hover:text-foreground"
         aria-label="Notificaciones"
       >
         <Bell size={18} />
@@ -68,7 +68,7 @@ export function NotificationBell() {
       </button>
 
       {open && (
-        <div className="absolute right-0 z-20 mt-2 w-80 rounded-xl border border-border bg-white shadow-lg">
+        <div className="animate-fade-in absolute right-0 z-20 mt-2 w-80 rounded-xl border border-border bg-card shadow-lg">
           <div className="flex items-center justify-between border-b border-border p-3">
             <span className="text-sm font-semibold">Notificaciones</span>
             {unreadCount > 0 && (
@@ -96,7 +96,7 @@ export function NotificationBell() {
               >
                 <p className="text-sm font-medium">{item.title}</p>
                 <p className="mt-0.5 text-xs text-muted">{item.message}</p>
-                <p className="mt-1 text-[10px] uppercase tracking-wide text-slate-400">
+                <p className="mt-1 text-[10px] uppercase tracking-wide text-muted/70">
                   {new Date(item.createdAt).toLocaleString("es-ES")}
                 </p>
               </div>

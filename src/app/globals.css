@@ -1,15 +1,31 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --background: #fafafa;
-  --foreground: #09090b;
+  --foreground: #0a0a0a;
   --card: #ffffff;
   --border: #e4e4e7;
   --muted: #71717a;
+  --soft: #f4f4f5;
   --primary: #18181b;
   --primary-foreground: #fafafa;
-  --accent: #4f46e5;
-  --accent-soft: #eef2ff;
+  --accent: #0d9488;
+  --accent-soft: #f0fdfa;
+}
+
+.dark {
+  --background: #0a0a0b;
+  --foreground: #f4f4f5;
+  --card: #141416;
+  --border: #27272a;
+  --muted: #a1a1aa;
+  --soft: #1e1e21;
+  --primary: #fafafa;
+  --primary-foreground: #18181b;
+  --accent: #2dd4bf;
+  --accent-soft: rgba(45, 212, 191, 0.1);
 }
 
 @theme inline {
@@ -18,6 +34,7 @@
   --color-card: var(--card);
   --color-border: var(--border);
   --color-muted: var(--muted);
+  --color-soft: var(--soft);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-accent: var(--accent);
@@ -39,7 +56,7 @@ body {
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: #d4d4d8 transparent;
+  scrollbar-color: var(--border) transparent;
 }
 
 @keyframes fade-in {
