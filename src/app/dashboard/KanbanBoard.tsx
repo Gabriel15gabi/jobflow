@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { DndContext, DragEndEvent, DragOverlay, DragStartEvent, PointerSensor, useSensor, useSensors } from "@dnd-kit/core";
+import { DndContext, DragEndEvent, DragOverlay, DragStartEvent, MouseSensor, TouchSensor, useSensor, useSensors } from "@dnd-kit/core";
 import { Button } from "@/components/ui/Button";
 import { Plus } from "lucide-react";
 import { KanbanColumn } from "./KanbanColumn";
@@ -24,7 +24,12 @@ export function KanbanBoard({ initialApplications }: { initialApplications: Appl
   const [dialogOpen, setDialogOpen] = useState(false);
   const [selected, setSelected] = useState<ApplicationWithPosting | null>(null);
 
-  const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 6 } }));
+  // Mouse drags start after a small movement; touch drags need a long-press so
+  // they don't fight the horizontal swipe of the column carousel on mobile.
+  const sensors = useSensors(
+    useSensor(MouseSensor, { activationConstraint: { distance: 6 } }),
+    useSensor(TouchSensor, { activationConstraint: { delay: 220, tolerance: 8 } })
+  );
 
   function handleDragStart(event: DragStartEvent) {
     setActiveId(event.active.id as string);

@@ -41,7 +41,7 @@ export function KanbanColumn({
           {applications.length}
         </span>
       </div>
-      <div className="flex flex-1 flex-col gap-2">
+      <div className="flex max-h-[56vh] flex-1 flex-col gap-2 overflow-y-auto pr-0.5 lg:max-h-[calc(100vh-16rem)]">
         {applications.map((application) => (
           <ApplicationCard
             key={application._id}
